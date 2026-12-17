@@ -36,7 +36,7 @@ get_partitions <- function( network,
                             n_runs=100,
                             n_iterations=2, #parameter for cluster_leiden
                             seed=NULL,
-                            add_comm_detect=TRUE) {
+                            add_comm_detect=FALSE) {
 
   # browser()
 
