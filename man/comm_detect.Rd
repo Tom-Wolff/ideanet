@@ -13,9 +13,9 @@ comm_detect(g, modres = 1, slow_routines = FALSE, shiny = FALSE, plots = TRUE)
 
 \item{slow_routines}{A logical indicating whether time-intensive community detection routines should be performed on larger networks. Edge betweenness, leading eigenvector, link communities, and stochastic blockmodeling each take a very long time to identify communities in networks consisting of more than a few thousand nodes. By default, \code{comm_detect} will skip performing these routines on networks with more than 5,000 nodes and inform the user that it is doing so.}
 
-\item{plots}{Logical. If \code{TRUE} (default), \code{comm_detect} draws and returns network plots colored by each routine's community assignments. Set to \code{FALSE} to skip plotting, which is considerably faster.}
-
 \item{shiny}{An argument indicating whether the output from the \code{comm_detect} function will be fed into the IDEANet visualization app.}
+
+\item{plots}{Logical. If \code{TRUE} (default), \code{comm_detect} draws and returns network plots colored by each routine's community assignments. Set to \code{FALSE} to skip plotting, which is considerably faster.}
 }
 \value{
 \code{comm_detect} returns a list contianing three data frames. \code{comm_members} indicates each node's assigned community membership from each community detection routine. \code{comm_summaries} indicates the number of communities inferred from each routine as well as the modularity score arising from community assignments. \code{comp_scores} contains a matrix indicating the similarity of community assignments between each pair of community detection routines, measured using adjusted rand scores. A fourth element in the list, \code{plots}, contains a series of network visualizations in which nodes are colored by their assigned community memberships from each routine. If \code{shiny == FALSE}, this function will display these visualizations in the user's plot window.
