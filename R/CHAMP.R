@@ -115,8 +115,8 @@ CHAMP <- function( network,
                              c(0,partitions$gamma_max))
 
   # Now for plotting purposes we re-gather results at equispaced gamma values (there should be a nicer way to do this, but it's a very quick lookup and copy, so not a computational problem here to just do it this way)
-  gammas <- seq(partitions$gamma_min,partitions$gamma_max,
-                (partitions$gamma_max-partitions$gamma_min)/200)
+  gammas <- seq(0,partitions$gamma_max,
+                (partitions$gamma_max-0)/200)
   a <- list(); p <- list(); k <- 0
   for (partition in partitions$partitions) {
     k <- k+1

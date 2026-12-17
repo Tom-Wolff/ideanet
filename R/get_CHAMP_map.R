@@ -143,8 +143,8 @@ get_CHAMP_map <- function( network,
   #PLOTTING:
   if (isTRUE(plots)) {
     plot_data.1 <- data.frame(
-      x = sort(c(partition_summary$starting_gamma, partition_summary$ending_gamma)),
-      y = sort(c(partition_summary$num_communities, partition_summary$num_communities)),
+      x = c(rbind(partition_summary$starting_gamma, partition_summary$ending_gamma)),
+      y = c(rbind(partition_summary$num_communities, partition_summary$num_communities)),
       group = sort(c(1:nrow(partition_summary), 1:nrow(partition_summary))),
       color = sort(c(1:nrow(partition_summary), 1:nrow(partition_summary)))
     )
