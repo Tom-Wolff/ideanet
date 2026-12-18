@@ -84,18 +84,17 @@ igraph::plot.igraph(football,mark.groups = football_partitions$partitions[[27]],
 ```
 
 ```{r football_table}
+fpindx <- football_partitions$fixedpoints[[1]]
 table(igraph::V(football)$value,
-      igraph::membership(football_partitions$partitions[[
-        football_partitions$fixedpoints[[1]]
-      ]]))
+      igraph::membership(football_partitions$partitions[[fpindx]]))
 ```
 
-Though it isn't completely clear from the figure, the above table indicates that this 12-community fixed-point partition is very well aligned to the `value` labels in the data. This similarity between labels is natural because `value` here denotes the conferences that teams participated in (see <https://en.wikipedia.org/wiki/Category:2000_NCAA_Division_I-A_football_standings_templates>). For example, we see in the table that Community 1 consists of all 8 teams with `value=7` (this value corresponds to the old Mountain West Conference). Continuing through the table, Community 2 is all 9 teams with `value=0` (the ACC), Community 3 is all 11 teams with `value=2` (the Big Ten), Community 4 is all 12 teams with `value=3` (the Big 12), Community 5 is all 10 teams with `value=8` (the Pac-10) and Community 8 is all 12 teams with `value=9` (the SEC).
+Though it isn't completely clear from the figure, the above table indicates that this 12-community fixed-point partition is very well aligned to the `value` labels in the data. This similarity between labels is natural because `value` here denotes the conferences that teams participated in (see <https://en.wikipedia.org/wiki/Category:2000_NCAA_Division_I-A_football_standings_templates>). For example, we see in the table that Community 1 consists of all 8 teams with `value=7` (this value corresponds to the old Mountain West Conference). Continuing through the table, Community 2 is all 9 teams with `value=0` (the ACC), Community 3 is all 11 teams with `value=2` (the Big Ten), Community 4 is all 12 teams with `value=3` (the Big 12), Community 5 is all 10 teams with `value=8` (the Pac-10) and Community 8 is all 12 teams with `value=9` (the SEC). [A note of warning: if the random number generator is different, it is possible that the community numbers described here are different in your results; but the fixed point partition found should be equivalent to that described here, so hopefully you can make sense of the table if it differs from that described.]
 
 Looking at a community here that is not perfectly aligned with the `value` attribute, we find Community 7
 
 ```{r community7}
-igraph::V(football)$label[football_partitions$partitions[[27]]$membership == 7]
+igraph::V(football)$label[football_partitions$partitions[[fpindx]]$membership == 7]
 ```
 
 is the 13 teams of the Mid-American Conference (`value=6`) along with independent Connecticut, who played a number of games against these teams:
@@ -111,37 +110,37 @@ Note here that the igraph neighborhood includes the selected node (Connecticut).
 As one more interesting look at these communities, we see that Community 11
 
 ```{r community11}
-igraph::V(football)$label[football_partitions$partitions[[27]]$membership == 11]
+igraph::V(football)$label[football_partitions$partitions[[fpindx]]$membership == 11]
 ```
 
 aligns perfectly with the 9 teams in Conference USA, while Community 12
 
 ```{r community12}
-igraph::V(football)$label[football_partitions$partitions[[27]]$membership == 12]
+igraph::V(football)$label[football_partitions$partitions[[fpindx]]$membership == 12]
 ```
 
 aligns perfectly with the 9 teams in the Western Athletic Conference. The apparent discrepancy between these memberships and the `value` field is that TexasChristian (TCU) appears to be misassigned by the `value` field to Conference USA (`value=4`) instead of the WAC (`value=11`), which also erroneously appears to include BoiseState from the Big West and independent LouisianaTech.
 
-Finally, as one last emphasis that sometimes partitions that are not fixed points are still of potential interest, and having highlighted the large-gamma-range `partition_num` 31, we compare this 14-community partition to the 12-community fixed point:
+Finally, as one last emphasis that sometimes partitions that are not fixed points are still of potential interest, and having highlighted the large-gamma-range `partition_num` 22 (if under different random number generators you see something different here, just look up the `partition_num` in the `CHAMPsummary` that has 14 communities), we compare this 14-community partition to the 12-community fixed point:
 
 ```{r table36_41}
-table(igraph::membership(football_partitions$partitions[[27]]),
-      igraph::membership(football_partitions$partitions[[31]]))
+table(igraph::membership(football_partitions$partitions[[fpindx]]),
+      igraph::membership(football_partitions$partitions[[22]]))
 ```
 
 You can see from this table that these two partitions are identical except for the differences in the splitting of the 12-community fixed point partition's "Community 7" 14-node community into two 7-node communities, and breaking out two teams from "Community 9". If you query these differences by team name, the splitting of Community 7 into two matches the split of the Mid-American Conference into its East and West divisions (grouping independent Connecticut in the West), while the two teams broken off from "Community 9" are independents Navy and NotreDame from the 8 teams of the Big East Conference.
 
-Similarly, we again note that Newman (2016) specified 11 communities. Our results above found an 11-community solution, `partition_num` 24, optimal for $\gamma$ between 1.20 and 1.45, that maps to a $\gamma$ estimate of 2.27 (where the 12-community partition is optimal). Since this estimated $\gamma$ matches the value in Table I of Newman (2016), we believe it is likely the same partition found there and we compare it with the 12-community fixed point:
+Similarly, we again note that Newman (2016) specified 11 communities. Our results above found an 11-community solution, `partition_num` 17, optimal for $\gamma$ between 1.20 and 1.45, that maps to a $\gamma$ estimate of 2.27 (where the 12-community partition is optimal). Since this estimated $\gamma$ matches the value in Table I of Newman (2016), we believe it is likely the same partition found there and we compare it with the 12-community fixed point:
 
 ```{r table36_33}
-table(igraph::membership(football_partitions$partitions[[27]]),
-      igraph::membership(football_partitions$partitions[[24]]))
+table(igraph::membership(football_partitions$partitions[[fpindx]]),
+      igraph::membership(football_partitions$partitions[[17]]))
 ```
 
 You can see from the above table that the two partitions are almost identical, with both of them providing excellent identification of the conference structure. The only differences all involve the 5 teams in Community 10 of the 12-community partition,
 
 ```{r}
-igraph::V(football)$label[football_partitions$partitions[[27]]$membership == 10]
+igraph::V(football)$label[football_partitions$partitions[[fpindx]]$membership == 10]
 ```
 
 which, importantly, are all independents (along with Connecticut, Navy and Notre Dame). Querying further, it turns out that the 11-community partition groups independent CentralFlorida (UCF) in with the Mid-American Conference (plus Connecticut, as discussed previously) and puts these other four listed teams (all independents) with Conference USA. Is one of these solutions "better" than the other? Not necessarily. It is on the one hand a nice feature of the 12-community partition that these 5 independents are not assigned to any of the conference-aligned communities. But on the other hand, these assignments of these independent teams are not unreasonable given the scheduling quirks of independent teams.
