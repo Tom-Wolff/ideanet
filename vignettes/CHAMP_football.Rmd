@@ -51,7 +51,7 @@ We can now run the three steps of this framework on the football data as follows
 ```{r, warning = FALSE, eval = FALSE}
 football_partitions <- get_partitions(football, n_runs = 500, seed = 115)
 football_partitions <- CHAMP(football, football_partitions,
-                             plottitle="Div-IA College Football, Fall 2000")
+                             plotlabel="Div-IA College Football, Fall 2000")
 football_partitions <- get_CHAMP_map(football, football_partitions,
                                      plotlabel="Div-IA College Football, Fall 2000")
 ```
@@ -62,7 +62,7 @@ But if we were to run the commands using default parameters like above, we would
 football_partitions <- get_partitions(football, n_runs = 500, 
                                       gamma_range = c(0,7), seed = 115)
 football_partitions <- CHAMP(football, football_partitions,
-                             plottitle="Div-IA College Football, Fall 2000")
+                             plotlabel="Div-IA College Football, Fall 2000")
 football_partitions <- get_CHAMP_map(football, football_partitions,
                                      plotlabel="Div-IA College Football, Fall 2000")
 print(football_partitions$CHAMPsummary)
